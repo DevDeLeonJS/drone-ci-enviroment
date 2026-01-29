@@ -1,0 +1,14 @@
+# En tu servidor: docker compose -f docker-compose.proxy.yml up -d
+services:
+  nginx-proxy:
+    image: nginxproxy/nginx-proxy
+    ports:
+      - "80:80"
+    volumes:
+      - /var/run/docker.sock:/tmp/docker.sock:ro
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
